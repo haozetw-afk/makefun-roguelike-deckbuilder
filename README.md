@@ -61,7 +61,8 @@ screenshots/         1-combat (cover), 2-map, 3-reward, 4-boss
 
 Screenshot scenes are reproducible in a browser: `?shot=combat&seed=7`,
 `?shot=map&seed=7`, `?shot=reward&seed=7`, `?shot=boss&seed=7`
-(see `shots.json`).
+(see `shots.json`). Add any `?seed=<number>` to a normal run to replay the
+same map and encounters — handy for comparing two deck builds fairly.
 
 ## Entry
 
