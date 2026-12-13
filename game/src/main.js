@@ -38,7 +38,14 @@ function freshState(seed) {
   };
 }
 
-function loadBest() { try { return JSON.parse(localStorage.getItem('emberfall-best')); } catch { return null; } }
+function loadBest() {
+  try {
+    const best = JSON.parse(localStorage.getItem('emberfall-best'));
+    // Guard against stale/corrupt saves from older builds.
+    if (!best || !Number.isFinite(best.floor) || !Number.isFinite(best.kills)) return null;
+    return { floor: best.floor, kills: best.kills, won: Boolean(best.won) };
+  } catch { return null; }
+}
 function saveBest(won) {
   const prev = loadBest();
   const cur = { floor: state.floor, kills: state.kills, won };
@@ -59,10 +66,13 @@ function floater(target, text, kind = '') {
   setTimeout(() => { state.floaters = state.floaters.filter((x) => x.id !== f.id); if (state.screen === 'combat') render(); }, 1200);
 }
 
+let bannerTimer = null;
 function showBanner(text, ms = 1100) {
   state.banner = text;
-  render();
-  setTimeout(() => { state.banner = ''; render(); }, ms);
+  render(text);
+  // A newer banner replaces the old one instead of being cleared by its timer.
+  clearTimeout(bannerTimer);
+  bannerTimer = setTimeout(() => { state.banner = ''; render(); }, ms);
 }
 
 /* ---------------- run & map ---------------- */
